@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio WebRTC Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>WebRTC Audio Calling</h1>
+        <p>Open two tabs to test. Watch <a href="chrome://webrtc-internals" target="_blank">chrome://webrtc-internals</a>.</p>
+        
+        <div class="audio-container">
+            <div>
+                <h3>Local Audio (Muted)</h3>
+                <audio id="localAudio" autoplay muted controls></audio>
+            </div>
+            <div>
+                <h3>Remote Audio</h3>
+                <audio id="remoteAudio" autoplay controls></audio>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="startButton">1. Start Microphone</button>
+            <button id="callButton" disabled>2. Call</button>
+            <button id="hangupButton" disabled>3. Hang Up</button>
+        </div>
+        
+        <div id="status">Status: Waiting to start...</div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
